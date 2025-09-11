@@ -12,10 +12,7 @@
     --border-color: #1f4068;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
@@ -25,456 +22,127 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
 }
-
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-/* Animasi Fade-in untuk Section */
-section {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+section { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; padding: 80px 20px; }
+section.visible { opacity: 1; transform: translateY(0); }
 
 /* Header dan Navigasi */
-header {
-    background-color: rgba(22, 36, 71, 0.85);
-    backdrop-filter: blur(10px);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
+header { background-color: rgba(22, 36, 71, 0.85); backdrop-filter: blur(10px); padding: 10px 0; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 26px; font-weight: 700; color: var(--primary-color); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+nav ul li { margin-left: 30px; }
+nav a { text-decoration: none; color: var(--text-color); font-weight: 600; position: relative; padding: 5px 0; transition: color 0.3s ease-in-out; }
+nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary-color); transition: width 0.3s ease-in-out; }
+nav a:hover, nav a.active { color: var(--primary-color); }
+nav a:hover::after, nav a.active::after { width: 100%; }
+
+/* Hero Section */
+#home.hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+#home h1 { font-size: 3.5rem; margin: 10px 0; color: #ffffff; font-weight: 700; }
+#home h1 #guest-name { color: var(--primary-color); }
+#home .subtitle { font-size: 1.5rem; color: var(--subtext-color); margin-bottom: 30px; }
+.btn-primary { display: inline-block; background-color: var(--primary-color); color: #ffffff; padding: 14px 30px; text-decoration: none; border-radius: 50px; font-weight: 600; transition: background-color 0.3s ease, transform 0.3s ease; box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4); }
+.btn-primary:hover { background-color: #6a49d8; transform: translateY(-5px); }
+
+/* Section Titles */
+section h2 { text-align: center; font-size: 2.8rem; font-weight: 700; margin-bottom: 50px; position: relative; padding-bottom: 15px; color: #fff; }
+section h2::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--primary-color); border-radius: 2px; }
+
+/* Profile Section */
+.profile-banner { height: 350px; border-radius: 12px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1200x400/162447/e0e0e0?text=Our+Studio') no-repeat center center/cover; margin-bottom: 40px; display: flex; justify-content: center; align-items: center; }
+.profile-banner h3 { color: #fff; font-size: 2.5rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+.profile-content { text-align: center; max-width: 800px; margin: 0 auto 50px auto; }
+.profile-content h3 { font-size: 2rem; margin-bottom: 15px; color: var(--primary-color); }
+.vision-mission-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.vision-mission-item { background-color: var(--card-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 30px; flex: 1; min-width: 300px; text-align: center; transition: transform 0.3s ease; }
+.vision-mission-item:hover { transform: translateY(-10px); }
+.vision-mission-item i { font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+.vision-mission-item h3 { font-size: 1.8rem; margin-bottom: 15px; color: #fff; }
+
+/* About & Services */
+.about-me .about-content { max-width: 800px; margin: 0 auto 50px auto; text-align: center; font-size: 1.1rem; }
+.services-title { text-align: center; margin-top: 60px; font-size: 2.2rem; color: var(--primary-color); }
+.services { display: flex; justify-content: center; gap: 30px; text-align: center; margin-top: 40px; flex-wrap: wrap; }
+.service-item { background-color: var(--card-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 40px 25px; width: 300px; transition: transform 0.3s ease, border-color 0.3s ease; }
+.service-item:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+.service-item .icon-circle { font-size: 3.5rem; color: var(--primary-color); margin-bottom: 20px; }
+.service-item h3 { margin-bottom: 10px; font-size: 1.6rem; }
+
+/* Portfolio */
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.portfolio-item { background-color: var(--card-color); border: 1px solid var(--border-color); border-radius: 12px; transition: transform 0.3s ease; overflow: hidden; display: flex; flex-direction: column; }
+.portfolio-item:hover { transform: translateY(-10px); }
+.portfolio-item img { width: 100%; height: 220px; object-fit: cover; }
+.portfolio-item-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+.portfolio-item h3 { font-size: 1.5rem; }
+.portfolio-item p { flex-grow: 1; margin-bottom: 20px; }
+.btn-secondary { display: inline-block; background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); padding: 10px 20px; text-decoration: none; border-radius: 50px; font-weight: 600; transition: background-color 0.3s ease, color 0.3s ease; align-self: flex-start; }
+.btn-secondary:hover { background-color: var(--primary-color); color: #fff; }
+
+/* Contact Form */
+.contact-area { display: flex; gap: 40px; flex-wrap: wrap; background: var(--card-color); padding: 40px; border-radius: 12px; }
+form { flex: 2; min-width: 300px; }
+#form-result { flex: 1; min-width: 280px; border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; background-color: var(--secondary-color); }
+#form-result h3 { color: var(--primary-color); margin-top: 0; }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--subtext-color); }
+input[type="text"], input[type="date"], textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); background-color: var(--background-color); color: var(--text-color); border-radius: 8px; font-size: 1rem; transition: border-color 0.3s ease, box-shadow 0.3s ease; box-sizing: border-box; }
+input[type="text"]:focus, input[type="date"]:focus, textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.3); }
+.radio-group { display: flex; align-items: center; gap: 20px; }
+button[type="submit"] { width: 100%; padding: 15px; background-color: var(--primary-color); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 600; transition: background-color 0.3s ease; }
+
+/* INI BAGIAN PENTING: Gaya untuk Modal Pop-up */
+.modal-overlay {
+    position: fixed;
     top: 0;
-    z-index: 1000;
-}
-
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-}
-
-nav ul li {
-    margin-left: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--text-color);
-    font-weight: 600;
-    position: relative;
-    padding: 5px 0;
-    transition: color 0.3s ease-in-out;
-}
-
-nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
     left: 0;
-    background-color: var(--primary-color);
-    transition: width 0.3s ease-in-out;
-}
-
-nav a:hover, nav a.active {
-    color: var(--primary-color);
-}
-
-nav a:hover::after, nav a.active::after {
     width: 100%;
-}
-
-/* Bagian HOME (Hero Section) */
-#home.hero {
-    background: linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.7)), url('https://placehold.co/1920x1080/1a1a2e/1a1a2e?text=') no-repeat center center/cover;
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: none; /* Disembunyikan secara default */
     justify-content: center;
     align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.show-modal {
+    display: flex; /* Ditampilkan oleh JavaScript */
+    opacity: 1;
+}
+.modal-content {
+    background-color: var(--card-color);
+    padding: 30px 40px;
+    border-radius: 12px;
     text-align: center;
-    padding: 0 20px;
-}
-
-#home h1 {
-    font-size: 3.5rem;
-    margin: 10px 0;
-    color: #ffffff;
-    font-weight: 700;
-}
-
-#home h1 #guest-name {
-    color: var(--primary-color);
-}
-
-#home .subtitle {
-    font-size: 1.5rem;
-    color: var(--subtext-color);
-    margin-bottom: 30px;
-    font-weight: 300;
-}
-
-.btn-primary {
-    display: inline-block;
-    background-color: var(--primary-color);
-    color: #ffffff;
-    padding: 14px 30px;
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: 600;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-    box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4);
-}
-.btn-primary:hover {
-    background-color: #6a49d8;
-    transform: translateY(-5px);
-}
-
-/* Gaya Umum Section */
-section {
-    padding: 80px 20px;
-}
-
-section h2 {
-    text-align: center;
-    font-size: 2.8rem;
-    font-weight: 700;
-    margin-bottom: 50px;
     position: relative;
-    padding-bottom: 15px;
-    color: #fff;
-}
-section h2::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background-color: var(--primary-color);
-    border-radius: 2px;
-}
-
-/* Halaman Profil */
-.profile-section .profile-banner {
-    height: 350px;
-    border-radius: 12px;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1200x400/162447/e0e0e0?text=Our+Studio') no-repeat center center/cover;
-    margin-bottom: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-.profile-banner .banner-overlay h3 {
-    color: #fff;
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
-}
-.profile-section .profile-content {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 50px auto;
-}
-.profile-section .profile-content h3 {
-    font-size: 2rem;
-    margin-bottom: 15px;
-    color: var(--primary-color);
-}
-
-.vision-mission-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-.vision-mission-item {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 30px;
-    flex: 1;
-    min-width: 300px;
+    width: 90%;
     max-width: 400px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
 }
-.vision-mission-item:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-}
-.vision-mission-item i {
-    font-size: 3rem;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-}
-.vision-mission-item h3 {
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-    color: #fff;
-}
-
-/* Bagian ABOUT ME */
-.about-me .about-content {
-    max-width: 800px;
-    margin: 0 auto 50px auto;
-    text-align: center;
-    font-size: 1.1rem;
-}
-.services-title {
-    text-align: center;
-    margin-top: 60px;
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: var(--primary-color);
-}
-.services {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    text-align: center;
-    margin-top: 40px;
-    flex-wrap: wrap;
-}
-.service-item {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 40px 25px;
-    width: 300px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-.service-item:hover {
-    transform: translateY(-10px);
-    border-color: var(--primary-color);
-}
-.service-item .icon-circle {
-    font-size: 3.5rem;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-}
-.service-item h3 {
-    margin-bottom: 10px;
-    font-size: 1.6rem;
-}
-.service-item p {
-    font-size: 1rem;
-    color: var(--subtext-color);
-}
-
-/* Bagian Portfolio */
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-}
-.portfolio-item {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-.portfolio-item:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-.portfolio-item img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-.portfolio-item:hover img {
-    transform: scale(1.05);
-}
-.portfolio-item-content {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-.portfolio-item h3 {
-    margin-bottom: 10px;
-    font-size: 1.5rem;
-}
-.portfolio-item p {
-    font-size: 1rem;
-    color: var(--subtext-color);
-    flex-grow: 1;
-    margin-bottom: 20px;
-}
-.btn-secondary {
-    display: inline-block;
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: 600;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    align-self: flex-start;
-}
-.btn-secondary:hover {
-    background-color: var(--primary-color);
-    color: #fff;
-}
-
-/* Bagian Kontak (Formulir) */
-.contact-area {
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-    background: var(--card-color);
-    padding: 40px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-}
-
-form {
-    flex: 2;
-    min-width: 300px;
-}
-#form-result {
-    flex: 1;
-    min-width: 280px;
-    border: 1px solid var(--border-color);
-    padding: 25px;
-    border-radius: 12px;
-    background-color: var(--secondary-color);
-    transition: all 0.3s ease;
-}
-#form-result h3 {
-    color: var(--primary-color);
-    margin-top: 0;
-}
-.form-group {
-    margin-bottom: 20px;
-}
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: var(--subtext-color);
-}
-input[type="text"],
-input[type="date"],
-textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border-radius: 8px;
-    box-sizing: border-box;
-    font-size: 1rem;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-input[type="text"]:focus,
-input[type="date"]:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.3);
-}
-.radio-group {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-button[type="submit"] {
-    width: 100%;
-    padding: 15px;
-    background-color: var(--primary-color);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 1.1rem;
-    font-weight: 600;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4);
-}
-button[type="submit"]:hover {
-    background-color: #6a49d8;
-    transform: translateY(-3px);
-}
-.form-error {
-    color: #ff6b6b;
-    font-weight: bold;
-    text-align: center;
-}
+.modal-overlay.show-modal .modal-content { transform: scale(1); }
+.close-button { position: absolute; top: 10px; right: 15px; font-size: 28px; color: var(--subtext-color); cursor: pointer; }
+.modal-icon { font-size: 4rem; margin-bottom: 20px; }
+.modal-icon.success { color: #2ecc71; }
+.modal-icon.error { color: #e74c3c; }
+.modal-content h2 { color: #fff; font-size: 1.8rem; border: none; padding-bottom: 0; margin-bottom: 10px; }
+.modal-content h2::after { display: none; }
 
 /* Footer */
-footer {
-    text-align: center;
-    padding: 30px;
-    margin-top: 50px;
-    color: var(--subtext-color);
-    background-color: var(--secondary-color);
-    border-top: 1px solid var(--border-color);
-}
+footer { text-align: center; padding: 30px; margin-top: 50px; color: var(--subtext-color); background-color: var(--secondary-color); border-top: 1px solid var(--border-color); }
 
-/* Responsif untuk layar kecil */
+/* Responsive */
 @media (max-width: 768px) {
-    header .container {
-        flex-direction: column;
-        gap: 15px;
-    }
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    nav ul li {
-        margin: 5px 15px;
-    }
-
-    #home h1 {
-        font-size: 2.5rem;
-    }
-    #home .subtitle {
-        font-size: 1.2rem;
-    }
-    
-    section {
-        padding: 60px 15px;
-    }
-    
-    section h2 {
-        font-size: 2.2rem;
-    }
-
-    .contact-area {
-        flex-direction: column;
-        padding: 25px;
-    }
+    header .container { flex-direction: column; gap: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    nav ul li { margin: 5px 15px; }
+    #home h1 { font-size: 2.5rem; }
+    section { padding: 60px 15px; }
+    section h2 { font-size: 2.2rem; }
+    .contact-area { flex-direction: column; padding: 25px; }
 }
+

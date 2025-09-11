@@ -14,9 +14,41 @@ document.addEventListener('DOMContentLoaded', function() {
     // Panggil fungsi sapaan selamat datang
     setGuestName();
 
-    // 2. Validasi Form dan Menampilkan Hasil
+    // 2. Validasi Form, Menampilkan Hasil, dan Kontrol Modal
     const messageForm = document.getElementById('message-form');
     const formResultArea = document.getElementById('form-result');
+    
+    // Elemen-elemen Modal
+    const successModal = document.getElementById('success-modal');
+    const errorModal = document.getElementById('error-modal');
+    const closeButtons = document.querySelectorAll('.close-button');
+    const modalOverlays = document.querySelectorAll('.modal-overlay');
+
+    // Fungsi untuk menampilkan modal
+    function showModal(modal) {
+        modal.classList.add('show-modal');
+    }
+
+    // Fungsi untuk menyembunyikan modal
+    function hideModal(modal) {
+        modal.classList.remove('show-modal');
+    }
+
+    // Tambahkan event listener untuk tombol close pada setiap modal
+    closeButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            hideModal(button.closest('.modal-overlay'));
+        });
+    });
+
+    // Tambahkan event listener untuk menutup modal saat mengklik area overlay
+    modalOverlays.forEach(overlay => {
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                hideModal(overlay);
+            }
+        });
+    });
 
     messageForm.addEventListener('submit', function(event) {
         event.preventDefault();
@@ -29,8 +61,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Validasi: periksa apakah semua field sudah diisi
         if (name.trim() === '' || birthdate.trim() === '' || !genderElement || message.trim() === '') {
-            formResultArea.innerHTML = `<p class="form-error">Please fill out all fields before submitting!</p>`;
-            return; // Hentikan eksekusi jika validasi gagal
+            showModal(errorModal); // Tampilkan pop-up error
+            formResultArea.innerHTML = ''; // Kosongkan hasil sebelumnya jika ada
+            return; 
         }
         
         const gender = genderElement.value;
@@ -53,6 +86,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         formResultArea.innerHTML = resultHTML;
         messageForm.reset(); // Mengosongkan form setelah submit
+        showModal(successModal); // Tampilkan pop-up sukses
     });
 
     // 3. Efek "active" pada navigasi saat scroll (scrollspy)
@@ -60,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('nav ul li a');
 
     window.addEventListener('scroll', () => {
-        let current = '';
+        let current = 'home'; // Default to home
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             if (pageYOffset >= sectionTop - 150) {
@@ -70,6 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         navLinks.forEach(link => {
             link.classList.remove('active');
+            // Cek href tanpa '#'
             if (link.getAttribute('href').substring(1) === current) {
                 link.classList.add('active');
             }
@@ -92,3 +127,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
