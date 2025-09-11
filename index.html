@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Septio Yasin Tiaratomo - Portofolio</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>Septio Yasin Tiaratomo - Portofolio Dinamis</title>
+    <!-- Pastikan path ke CSS sudah benar -->
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -16,6 +17,8 @@
             <nav>
                 <ul>
                     <li><a href="#home">Home</a></li>
+                    <!-- Navigasi baru untuk Halaman Profil -->
+                    <li><a href="#profile">Our Profile</a></li>
                     <li><a href="#about">About Me</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -25,11 +28,40 @@
     </header>
 
     <main>
+        <!-- Bagian Home dengan Sapaan Dinamis -->
         <section id="home" class="container hero">
-            <p class="greeting">Hello, I'm</p>
-            <h1>Septio Yasin Tiaratomo</h1>
-            <p class="subtitle">A Passionate UI/UX Designer & Web Developer</p>
+            <h1>Hi, <span id="guest-name">Guest</span>!</h1>
+            <p class="subtitle">Welcome to my personal portfolio page.</p>
             <a href="#portfolio" class="btn-primary">View My Work</a>
+        </section>
+
+        <!-- Halaman Profil Baru -->
+        <section id="profile" class="container profile-section">
+            <h2>Our Profile</h2>
+            <div class="profile-banner">
+                 <!-- Banner Foto Perusahaan -->
+                <div class="banner-overlay">
+                    <h3>Creative Digital Studio</h3>
+                </div>
+            </div>
+            <div class="profile-content">
+                <h3>About Our Company</h3>
+                <p>
+                    Kami adalah studio digital kreatif yang bersemangat dalam merancang dan mengembangkan solusi digital yang luar biasa. Dengan fokus pada desain yang berpusat pada pengguna dan teknologi canggih, kami membantu merek untuk tumbuh dan bersinar di dunia digital. Tim kami terdiri dari para profesional berbakat yang berdedikasi untuk memberikan hasil terbaik dalam setiap proyek.
+                </p>
+            </div>
+            <div class="vision-mission-container">
+                <div class="vision-mission-item">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>Menjadi mitra digital terdepan yang dikenal karena inovasi, kualitas, dan kreativitas dalam memberikan solusi yang berdampak bagi klien kami di seluruh dunia.</p>
+                </div>
+                <div class="vision-mission-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>Memberikan layanan desain dan pengembangan web yang luar biasa, membangun hubungan jangka panjang dengan klien, dan terus berinovasi untuk memenuhi kebutuhan pasar yang terus berkembang.</p>
+                </div>
+            </div>
         </section>
 
         <section id="about" class="container about-me">
@@ -37,9 +69,6 @@
             <div class="about-content">
                 <p>
                     Sebagai mahasiswa Teknik Informatika di Universitas Indraprasta PGRI, saya memiliki semangat yang mendalam untuk menciptakan pengalaman digital yang intuitif dan menarik. Saya berfokus pada **UI/UX Design** dan **Web Development**, dan saya percaya bahwa kombinasi keduanya menghasilkan produk yang tidak hanya indah tetapi juga fungsional.
-                </p>
-                <p>
-                    Saya terbiasa bekerja secara individu maupun dalam tim, selalu bersemangat untuk belajar hal baru dan menghadapi tantangan. Mari berkolaborasi untuk mewujudkan ide-ide inovatif!
                 </p>
             </div>
             <h3 class="services-title">My Expertise</h3>
@@ -92,16 +121,16 @@
                 <form id="message-form">
                     <div class="form-group">
                         <label for="name">Nama:</label>
-                        <input type="text" id="name" name="name" placeholder="Nama Lengkap Anda" required>
+                        <input type="text" id="name" name="name" placeholder="Nama Lengkap Anda">
                     </div>
                     <div class="form-group">
                         <label for="birthdate">Tanggal Lahir:</label>
-                        <input type="date" id="birthdate" name="birthdate" required>
+                        <input type="date" id="birthdate" name="birthdate">
                     </div>
                     <div class="form-group">
                         <label>Jenis Kelamin:</label>
                         <div class="radio-group">
-                            <input type="radio" id="male" name="gender" value="Laki-Laki" required>
+                            <input type="radio" id="male" name="gender" value="Laki-Laki">
                             <label for="male">Laki-Laki</label>
                             <input type="radio" id="female" name="gender" value="Perempuan">
                             <label for="female">Perempuan</label>
@@ -109,24 +138,24 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Pesan:</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda di sini..."></textarea>
                     </div>
                     <button type="submit">Send Message</button>
                 </form>
 
                 <div id="form-result">
-                    <h3>Your Message Details</h3>
-                    <p>Fill out the form and click "Send Message" to see your details here!</p>
+                    <!-- Hasil form akan ditampilkan di sini -->
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 Septio Yasintia Ratomo. All rights reserved.</p>
+        <p>&copy; 2024 Septio Yasin Tiaratomo. All rights reserved.</p>
         <p>Inspired by RevoU concept.</p>
     </footer>
 
-    <script src="/js/script.js"></script>
+    <!-- Pastikan path ke JavaScript sudah benar -->
+    <script src="js/script.js"></script>
 </body>
 </html>
